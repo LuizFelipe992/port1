@@ -1,0 +1,86 @@
+:root {
+    --bg-color: #93c9e4;
+    --text-color: #000000;
+    --accent-color: #1d97dd;
+    --card-bg: #c3ebf5;
+    --nav-bg: rgba(176, 243, 255, 0.9);
+}
+
+[data-theme="dark"] {
+    --bg-color: #02081b;
+    --text-color: #dce5ff;
+    --accent-color: #050357;
+    --card-bg: #1c223b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; transition: 0.3s; }
+
+body { background-color: var(--bg-color); color: var(--text-color); }
+
+/* Navbar */
+nav { position: fixed; width: 100%; top: 0; background: var(--card-bg); padding: 1rem; z-index: 100; }
+nav ul { display: flex; justify-content: center; list-style: none; gap: 20px; align-items: center; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--text-color); font-weight: bold; }
+
+/* Perfil */
+.perfil-container { display: flex; align-items: center; justify-content: space-between; padding: 100px 10% 50px; flex-wrap: wrap-reverse; }
+.perfil-texto { flex: 1; min-width: 300px; }
+.perfil-foto img { width: 250px; height: 250px; border-radius: 50%; object-fit: cover; border: 5px solid var(--accent-color); }
+
+/* Habilidades */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; padding: 20px 10%; }
+.skill-card { background: var(--card-bg); padding: 20px; text-align: center; border-radius: 8px; border-bottom: 4px solid var(--accent-color); }
+
+/* Arvore de Certificados (Simplificada para Responsividade) */
+.tree ul { padding-top: 20px; position: relative; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.cert-img img { width: 200px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+/* Projetos */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px 10%; }
+.project-card { background: var(--card-bg); border-radius: 10px; overflow: hidden; }
+.project-card img { width: 100%; height: 200px; object-fit: cover; }
+.project-info { padding: 15px; }
+.tags span { font-size: 0.8rem; background: var(--accent-color); color: #bccaf8; padding: 3px 8px; border-radius: 5px; margin-right: 5px; }
+
+/* Contatos */
+footer { text-align: center; padding: 50px; background: var(--card-bg); }
+.social-links { font-size: 2rem; margin-top: 20px; }
+.social-links a { margin: 0 15px; color: var(--accent-color); }
+
+/* Responsividade Celular */
+@media (max-width: 768px) {
+    .perfil-container { text-align: center; justify-content: center; }
+    nav ul { gap: 10px; font-size: 0.9rem; }
+}
+
+html {
+    scroll-behavior: smooth; /* Faz o clique no menu deslizar suavemente */
+}
+
+/* Animação de entrada suave */
+.section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Garante que a árvore não quebre o layout horizontal no celular */
+.tree-container {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 30px;
+}
+
+/* Efeito de zoom ao passar o mouse no certificado */
+.cert-card:hover {
+    transform: scale(1.1);
+    z-index: 10;
+    cursor: pointer;
+}
